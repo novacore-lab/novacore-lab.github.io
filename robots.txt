@@ -1,0 +1,7 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://novacore-lab.github.io/tenshoku-shindan/sitemap.xml
+Sitemap: https://novacore-lab.github.io/konkatsu-psychology-lab/sitemap.xml
+Sitemap: https://novacore-lab.github.io/reloop-lp/sitemap.xml
+Sitemap: https://novacore-lab.github.io/restaurant-diagnosis/sitemap.xml
