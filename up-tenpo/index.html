@@ -13,12 +13,12 @@
   <meta property="og:title" content="飲食店の経営支援｜UP TENPO">
   <meta property="og:description" content="初来店と再来店、毎月の通信費、次の出店に向けた資金準備。飲食店の現場を知るUP TENPOが、お店ごとの課題に伴走します。">
   <meta property="og:url" content="https://novacore-lab.github.io/up-tenpo/">
-  <meta property="og:image" content="https://novacore-lab.github.io/up-tenpo/assets/restaurant-team-hero.jpg">
+  <meta property="og:image" content="https://novacore-lab.github.io/up-tenpo/assets/bistro-evening.jpg">
   <meta property="og:image:alt" content="飲食店のカウンターで笑顔で料理を手渡す店主とスタッフのイメージ">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/up-tenpo-logo.png" type="image/png">
-  <link rel="stylesheet" href="./site.css?v=responsive-images">
-  <script src="./motion.js" defer></script>
+  <link rel="stylesheet" href="./site.css?v=restaurant-motion">
+  <script src="./motion.js?v=restaurant-motion" defer></script>
   <script src="./menu.js?v=responsive-nav" defer></script>
   <script type="application/ld+json">
     {
@@ -53,7 +53,7 @@
     }
   </script>
 </head>
-<body id="top">
+<body id="top" class="home-page">
   <a class="skip" href="#main">本文へ移動</a>
   <header class="header">
     <div class="wrap header-inner">
@@ -76,20 +76,40 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-scene" aria-hidden="true">
         <picture>
-          <source type="image/webp" srcset="./assets/restaurant-team-hero-1200.webp 1200w, ./assets/restaurant-team-hero.webp 1774w" sizes="(max-width: 760px) 800px, (max-width: 1060px) 1060px, 100vw">
-          <img src="./assets/restaurant-team-hero.jpg" width="1774" height="887" alt="" fetchpriority="high">
+          <source type="image/webp" media="(max-width: 760px)" srcset="./assets/bistro-evening-mobile.webp">
+          <source type="image/webp" srcset="./assets/bistro-evening-1200.webp 1200w, ./assets/bistro-evening.webp 1672w" sizes="100vw">
+          <img src="./assets/bistro-evening.jpg" width="1672" height="941" alt="" fetchpriority="high">
         </picture>
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="overline"><span aria-hidden="true"></span> UP TENPOの店舗支援</p>
           <h1 id="hero-title"><span class="hero-line"><span>飲食店の経営を、</span></span><span class="hero-line"><span>現場から支える。</span></span></h1>
-          <p class="hero-intro">初めてのお客様を増やす。来店した方に、また足を運んでもらう。毎月の通信費を見直し、次の出店に備える。UP TENPOは、飲食店を中心に、お店の課題に合わせて改善をお手伝いします。</p>
+          <p class="hero-intro">初めてのお客様を増やし、次の来店につなげる。固定費を見直し、次の出店に備える。お店の現場に合わせて、改善を一緒に進めます。</p>
           <div class="hero-actions">
             <a class="button" href="https://lin.ee/nu6LRgI">LINEでお店のことを相談する</a>
             <a class="button button-secondary" href="./services/">支援内容を見る</a>
           </div>
         </div>
+      </div>
+      <div class="wrap hero-tools">
+        <a class="hero-about" href="#about">私たちについて</a>
+        <button class="hero-motion-toggle" type="button" hidden>背景の動きを止める</button>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="overline"><span aria-hidden="true"></span> 私たちについて</p>
+          <h2 id="about-title"><span class="heading-phrase">現場で続けられる</span><span class="heading-phrase">改善を、一緒に。</span></h2>
+          <h3>代表　辻秀作</h3>
+          <p>飲食の現場やエリア運営での経験をもとに、店舗ビジネスを支援しています。お客様とのやり取りやスタッフの動きを伺い、日々の営業の中で続けられる方法を一緒に考えます。</p>
+          <p class="section-action"><a class="button" href="./about/">UP TENPOと代表について知る</a></p>
+        </div>
+        <figure class="about-photo" data-reveal>
+          <img src="./assets/cafe-lunch.jpg" width="512" height="512" alt="カフェで提供されるパスタとサラダのイメージ" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
@@ -138,21 +158,6 @@
         </dl>
         <p data-reveal>熊本でエリア長として4店舗を担当。現場で取り組んだ改善施策により、<strong class="heading-phrase">昨年対比160％アップ</strong>を実現しました。</p>
         <p class="section-action" data-reveal><a class="button" href="./experience/">実績と公式LINEの制作例を見る</a></p>
-      </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <figure class="about-photo" data-reveal>
-          <img src="./assets/cafe-lunch.jpg" width="512" height="512" alt="カフェで提供されるパスタとサラダのイメージ" loading="lazy" decoding="async">
-        </figure>
-        <div class="about-copy" data-reveal>
-          <p class="overline"><span aria-hidden="true"></span> UP TENPOについて</p>
-          <h2 id="about-title">現場で続けられる<br>改善を、一緒に。</h2>
-          <h3>代表　辻秀作</h3>
-          <p>飲食の現場やエリア運営での経験をもとに、店舗ビジネスを支援しています。お客様とのやり取りやスタッフの動きを伺い、日々の営業の中で続けられる方法を一緒に考えます。</p>
-          <p class="section-action"><a class="button" href="./about/">UP TENPOと代表について知る</a></p>
-        </div>
       </div>
     </section>
 

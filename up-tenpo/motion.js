@@ -2,6 +2,8 @@
   const preferences = window.matchMedia("(prefers-reduced-motion: reduce)");
   const sections = [...document.querySelectorAll("[data-reveal]")];
   const progress = document.querySelector(".scroll-indicator");
+  const motionToggle = document.querySelector(".hero-motion-toggle");
+  const hero = motionToggle?.closest(".hero");
   let observer;
   let frame = 0;
 
@@ -15,6 +17,27 @@
 
   function queueProgress() {
     if (!frame) frame = window.requestAnimationFrame(updateProgress);
+  }
+
+  if (hero) {
+    function updateHeroMotion() {
+      motionToggle.hidden = preferences.matches;
+      hero.classList.toggle("hero-motion-ready", !preferences.matches);
+    }
+    motionToggle.addEventListener("click", () => {
+      const paused = hero.classList.toggle("is-motion-paused");
+      motionToggle.textContent = paused ? "背景の動きを再開する" : "背景の動きを止める";
+    });
+    if ("IntersectionObserver" in window) {
+      const heroObserver = new IntersectionObserver(([entry]) => {
+        hero.classList.toggle("is-scene-visible", entry.isIntersecting);
+      });
+      heroObserver.observe(hero);
+    } else {
+      hero.classList.add("is-scene-visible");
+    }
+    preferences.addEventListener("change", updateHeroMotion);
+    updateHeroMotion();
   }
 
   function showSection(section) {
