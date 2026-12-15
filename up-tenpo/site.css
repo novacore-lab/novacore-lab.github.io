@@ -926,6 +926,7 @@ main p { text-wrap: pretty; }
 }
 @media (max-width: 540px) {
   .wrap { width: calc(100% - 2rem); }
+  .home-page .contact h2 { font-size: clamp(1.38rem, 7vw, 2.1rem); }
   .brand { font-size: 1.43rem; gap: .45rem; }
   .brand-logo { width: 2.95rem; height: 2.95rem; }
   .hero-actions { margin-top: 1.2rem; }
