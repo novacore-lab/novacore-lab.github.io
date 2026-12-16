@@ -4,19 +4,33 @@
   const progress = document.querySelector(".scroll-indicator");
   const motionToggle = document.querySelector(".hero-motion-toggle");
   const hero = motionToggle?.closest(".hero");
+  const heroScene = hero?.querySelector(".hero-scene");
+  const statement = document.querySelector("[data-scroll-statement]");
   let observer;
   let frame = 0;
 
-  function updateProgress() {
+  function updateScrollMotion() {
     frame = 0;
-    if (!progress) return;
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const portion = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-    progress.style.setProperty("--page-progress", String(portion));
+    const viewport = window.innerHeight;
+    if (progress) {
+      const scrollable = document.documentElement.scrollHeight - viewport;
+      const portion = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      progress.style.setProperty("--page-progress", String(portion));
+    }
+    if (statement) {
+      const { top } = statement.getBoundingClientRect();
+      const portion = Math.min(1, Math.max(0, (viewport * 0.87 - top) / (viewport * 0.48)));
+      statement.style.setProperty("--statement-progress", String(portion));
+    }
+    if (heroScene && hero.classList.contains("is-scene-visible") && !hero.classList.contains("is-motion-paused")) {
+      const maximumOffset = heroScene.clientHeight * 0.065;
+      const offset = Math.min(maximumOffset, Math.max(0, window.scrollY) * 0.12);
+      hero.style.setProperty("--hero-scene-offset", `${offset}px`);
+    }
   }
 
   function queueProgress() {
-    if (!frame) frame = window.requestAnimationFrame(updateProgress);
+    if (!frame) frame = window.requestAnimationFrame(updateScrollMotion);
   }
 
   if (hero) {
@@ -26,11 +40,13 @@
     }
     motionToggle.addEventListener("click", () => {
       const paused = hero.classList.toggle("is-motion-paused");
-      motionToggle.textContent = paused ? "背景の動きを再開する" : "背景の動きを止める";
+      motionToggle.textContent = paused ? "写真の動きを再開する" : "写真の動きを止める";
+      if (!paused) queueProgress();
     });
     if ("IntersectionObserver" in window) {
       const heroObserver = new IntersectionObserver(([entry]) => {
         hero.classList.toggle("is-scene-visible", entry.isIntersecting);
+        if (entry.isIntersecting && !preferences.matches) queueProgress();
       });
       heroObserver.observe(hero);
     } else {
@@ -61,7 +77,7 @@
         observer.observe(section);
       }
     }
-    if (progress) {
+    if (progress || statement || hero) {
       window.addEventListener("scroll", queueProgress, { passive: true });
       window.addEventListener("resize", queueProgress);
       queueProgress();
@@ -77,6 +93,8 @@
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;
     progress?.style.removeProperty("--page-progress");
+    statement?.style.removeProperty("--statement-progress");
+    hero?.style.removeProperty("--hero-scene-offset");
   }
 
   document.addEventListener("focusin", (event) => {

@@ -14,11 +14,12 @@
   <meta property="og:description" content="初来店と再来店、毎月の通信費、次の出店に向けた資金準備。飲食店の現場を知るUP TENPOが、お店ごとの課題に伴走します。">
   <meta property="og:url" content="https://novacore-lab.github.io/up-tenpo/">
   <meta property="og:image" content="https://novacore-lab.github.io/up-tenpo/assets/bistro-evening.jpg">
-  <meta property="og:image:alt" content="飲食店のカウンターで笑顔で料理を手渡す店主とスタッフのイメージ">
+  <meta property="og:image:alt" content="夕方の光が差し込む飲食店の店内と、木のテーブルに並ぶ料理">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/up-tenpo-logo.png" type="image/png">
-  <link rel="stylesheet" href="./site.css?v=restaurant-motion-cta">
-  <script src="./motion.js?v=restaurant-motion" defer></script>
+  <link rel="stylesheet" href="./site.css?v=editorial">
+  <link rel="stylesheet" href="./home.css?v=editorial">
+  <script src="./motion.js?v=editorial" defer></script>
   <script src="./menu.js?v=responsive-nav" defer></script>
   <script type="application/ld+json">
     {
@@ -74,49 +75,45 @@
   <div class="scroll-indicator" aria-hidden="true"></div>
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-scene" aria-hidden="true">
-        <picture>
-          <source type="image/webp" media="(max-width: 760px)" srcset="./assets/bistro-evening-mobile.webp">
-          <source type="image/webp" srcset="./assets/bistro-evening-1200.webp 1200w, ./assets/bistro-evening.webp 1672w" sizes="100vw">
-          <img src="./assets/bistro-evening.jpg" width="1672" height="941" alt="" fetchpriority="high">
-        </picture>
-      </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="overline"><span aria-hidden="true"></span> UP TENPOの店舗支援</p>
+          <p class="overline"><span aria-hidden="true"></span> 飲食店・店舗ビジネスの経営支援</p>
           <h1 id="hero-title"><span class="hero-line"><span>飲食店の経営を、</span></span><span class="hero-line"><span>現場から支える。</span></span></h1>
-          <p class="hero-intro">初めてのお客様を増やし、次の来店につなげる。固定費を見直し、次の出店に備える。お店の現場に合わせて、改善を一緒に進めます。</p>
+          <p class="hero-intro">来店を増やし、固定費を見直し、次の出店に備える。お店の現場に合う改善を、UP TENPOが支援します。</p>
           <div class="hero-actions">
             <a class="button" href="https://lin.ee/nu6LRgI">LINEでお店のことを相談する</a>
-            <a class="button button-secondary" href="./services/">支援内容を見る</a>
+            <a class="button button-secondary" href="#services">支援内容を見る</a>
           </div>
         </div>
-      </div>
-      <div class="wrap hero-tools">
-        <a class="hero-about" href="#about">私たちについて</a>
-        <button class="hero-motion-toggle" type="button" hidden>背景の動きを止める</button>
+        <div class="hero-scene">
+          <picture>
+            <source type="image/webp" media="(max-width: 600px)" srcset="./assets/bistro-evening-1200.webp">
+            <source type="image/webp" srcset="./assets/bistro-evening-1200.webp 1200w, ./assets/bistro-evening.webp 1672w" sizes="(max-width: 760px) 100vw, 59vw">
+            <img src="./assets/bistro-evening.jpg" width="1672" height="941" alt="夕方の光が差し込む店内と、木のテーブルに並ぶ料理" fetchpriority="high">
+          </picture>
+          <button class="hero-motion-toggle" type="button" hidden>写真の動きを止める</button>
+        </div>
       </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <div class="about-copy" data-reveal>
+        <div class="about-copy">
           <p class="overline"><span aria-hidden="true"></span> 私たちについて</p>
-          <h2 id="about-title"><span class="heading-phrase">現場で続けられる</span><span class="heading-phrase">改善を、一緒に。</span></h2>
+          <h2 id="about-title" data-scroll-statement><span>現場で</span><span>続けられる</span><br><span>改善を、</span><span>一緒に。</span></h2>
+        </div>
+        <div class="about-description" data-reveal>
           <h3>代表　辻秀作</h3>
           <p>飲食の現場やエリア運営での経験をもとに、店舗ビジネスを支援しています。お客様とのやり取りやスタッフの動きを伺い、日々の営業の中で続けられる方法を一緒に考えます。</p>
           <p class="section-action"><a class="button" href="./about/">UP TENPOと代表について知る</a></p>
         </div>
-        <figure class="about-photo" data-reveal>
-          <img src="./assets/cafe-lunch.jpg" width="512" height="512" alt="カフェで提供されるパスタとサラダのイメージ" loading="lazy" decoding="async">
-        </figure>
       </div>
     </section>
 
     <section class="services wrap" id="services" aria-labelledby="service-title">
       <div class="section-intro" data-reveal>
-        <h2 id="service-title">飲食店の<br>3つの経営課題に。</h2>
-        <p>来店を増やしたい。固定費を見直したい。出店に向けて準備したい。今のお店に合う支援をお選びください。</p>
+        <h2 id="service-title"><span class="heading-phrase">お店を支える、</span><wbr><span class="heading-phrase">3つの支援</span></h2>
+        <p>集客から、通信費の見直し、開業・出店準備まで。今のお店に必要な支援をお選びください。</p>
       </div>
       <nav class="service-grid" aria-label="支援サービスの詳細">
         <a class="service-card" href="./services/growth/" data-reveal>
@@ -156,7 +153,17 @@
           <div data-reveal><dt>飲食業界での経験</dt><dd><span>約</span><strong>11</strong><span>年</span></dd></div>
           <div data-reveal><dt>コンサル先ホテルの規模</dt><dd><span>約</span><strong>9</strong><span>店舗</span></dd></div>
         </dl>
-        <p data-reveal>熊本でエリア長として4店舗を担当。現場で取り組んだ改善施策により、<strong class="heading-phrase">昨年対比160％アップ</strong>を実現しました。</p>
+        <p class="experience-result" data-reveal>熊本でエリア長として4店舗を担当。現場で取り組んだ改善施策により、<strong class="heading-phrase">昨年対比160％アップ</strong>を実現しました。</p>
+        <nav class="featured-cases" aria-label="公式LINEの制作事例">
+          <a class="featured-case" href="./experience/#hinomaru-steak" data-reveal>
+            <img src="./assets/line-portfolio/hinomaru-steak-menu.webp" width="1200" height="810" alt="" loading="lazy" decoding="async">
+            <span><strong>ヒノマルステーキ</strong>予約・テイクアウトの案内</span>
+          </a>
+          <a class="featured-case" href="./experience/#kuromaru" data-reveal>
+            <img src="./assets/line-portfolio/kuromaru-menu.webp" width="1440" height="971" alt="" loading="lazy" decoding="async">
+            <span><strong>からあげ屋KUROMARU</strong>キッチンカーの出店情報</span>
+          </a>
+        </nav>
         <p class="section-action" data-reveal><a class="button" href="./experience/">実績と公式LINEの制作例を見る</a></p>
       </div>
     </section>
