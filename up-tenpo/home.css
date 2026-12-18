@@ -103,12 +103,15 @@
   padding-block: clamp(4.25rem, 10vw, 10rem);
 }
 .home-page .about .overline { color: #ffb587; }
+.home-page .about-copy { container-type: inline-size; }
 .home-page .about h2 {
   margin-bottom: 0;
   font-size: clamp(2rem, 5.2vw, 5rem);
+  font-size: min(clamp(2rem, 5.2vw, 5rem), 9cqi);
   font-family: var(--display-font);
   font-weight: 800;
   line-height: 1.19;
+  white-space: nowrap;
 }
 .home-page .about-description {
   max-width: 31rem;
@@ -117,10 +120,11 @@
   border-top: 1px solid #ffffff45;
 }
 .home-page .about-description h3 { margin-bottom: .55rem; font-size: 1.17rem; }
-.home-page .about-description > p:first-of-type {
+.home-page .about-description > p:not(.section-action) {
+  margin-top: .65rem;
   color: #ece0d4;
-  text-wrap: balance;
 }
+.home-page .about .principle-values li { border-color: #d9a984; color: #ffbb91; }
 .home-page .about-description :focus-visible { outline-color: #ffad74; }
 
 .home-page .services { padding-block: clamp(4rem, 8vw, 8rem); }
@@ -243,7 +247,6 @@
   .home-page .hero-scene { aspect-ratio: 1.55; }
   .home-page .hero-scene picture { transform: translateY(calc(var(--hero-scene-offset, 0px) * .55)) scale(1.14); }
   .home-page .hero-scene img { object-position: 69% 65%; }
-  .home-page .about h2 { font-size: min(8.4vw, 3.45rem); }
   .featured-cases { grid-template-columns: minmax(0, 1fr); }
 }
 
