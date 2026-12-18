@@ -753,17 +753,17 @@ main p { text-wrap: pretty; }
   color: #4f3a2c;
   font-size: .94rem;
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 @media (max-width: 540px) {
   .principle-values { grid-template-columns: minmax(0, 1fr); }
   .principle-values li {
     grid-template-columns: max-content minmax(0, 1fr);
     align-items: center;
-    gap: .95rem;
-    padding: 1rem;
+    gap: .65rem;
+    padding: 1rem .85rem;
   }
-  .principle-values li::before { inset-inline-start: 1rem; }
+  .principle-values li::before { inset-inline-start: .85rem; }
 }
 
 @keyframes lift-in {
