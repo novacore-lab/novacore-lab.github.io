@@ -124,7 +124,22 @@
   margin-top: .65rem;
   color: #ece0d4;
 }
-.home-page .about .principle-values li { border-color: #d9a984; color: #ffbb91; }
+.home-page .about .principle-values {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .6rem;
+  margin-top: 1.3rem;
+}
+.home-page .about .principle-values li {
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: .9rem;
+  padding: .85rem 1rem;
+  border-color: #ffffff33;
+  background: linear-gradient(115deg, #ff9b581a, #ffffff08);
+}
+.home-page .about .principle-values li::before { inset-inline-start: 1rem; background: #ff8e45; }
+.home-page .about .principle-values strong { color: #ffb587; font-size: 1.65rem; }
+.home-page .about .principle-values span { color: #fff0e3; }
 .home-page .about-description :focus-visible { outline-color: #ffad74; }
 
 .home-page .services { padding-block: clamp(4rem, 8vw, 8rem); }
